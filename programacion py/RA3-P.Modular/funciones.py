@@ -1,12 +1,15 @@
 #lanzar dado
+from logging import exception
+
+
 def Lanzar_dado():
     import random
     return random.randint(1, 6)
 
 #Elegir azar
 def elegir_azar(lista):
-    import random
-    return random.choice(lista)
+ import random
+ return random.choice(lista)
 
 #Raíz cuadrada
 def raiz_cuadrada(numero):
@@ -15,8 +18,6 @@ def raiz_cuadrada(numero):
 
 #cajas necesarias
 def cajas_necesarias(cantidad, capacidad_caja):
-    cantidad = int(input("Ingrese la cantidad de elementos no negativa: "))
-    capacidad_caja = int(input("Ingrese la capacidad de la caja no negativa: "))
     import math
     return math.ceil(cantidad / capacidad_caja)
 
@@ -37,7 +38,6 @@ def cuenta_atras(numero):
 
 #Mezclar lista
 def mezclar_lista(lista):
-    lista = input("Ingrese en la lista 5 nombres separados por comas: ").split(",")
     import random
     random.sample(lista, len(lista))
     return lista
@@ -159,8 +159,18 @@ while True:
     print("16. Comprobar si un año es bisiesto.")
     print("17. Mostrar el calendario de un mes y año específico.")
     print("18. Salir")
-    
-    opcion = int(input("Ingrese la opción que desea realizar: "))
+
+    try:
+        print("--------------------------------")
+        opcion = int(input("Ingrese la opción que desea realizar: "))
+        print("--------------------------------")
+        if opcion not in range(1, 19):
+            raise ValueError
+    except ValueError:
+        print("--------------------------------")
+        print("Error: Por favor, ingrese una opción válida del 1 al 18.")
+        print("--------------------------------")
+        continue
 
     if opcion == 1:
         print("--------------------------------")
@@ -168,7 +178,10 @@ while True:
         print("--------------------------------")
     elif opcion == 2:
         print("--------------------------------")
-        lista_alumnos = input("Ingrese los nombres de los alumnos separados por comas: ").split(",")
+        try:
+            lista_alumnos = input("Ingrese los nombres de los alumnos separados por comas: ").split(",")
+        except ValueError:
+            print("Error: Por favor, ingrese los nombres separados por comas.")
         print("Alumno elegido al azar:", elegir_azar(lista_alumnos))
         print("--------------------------------")
     elif opcion == 3:
@@ -199,7 +212,7 @@ while True:
     elif opcion == 8:
         print("--------------------------------")
         lista = input("Ingrese los nombres de los participantes separados por comas: ").split(",")
-        print("Ganadores:", elegir_ganadores(lista, 3))
+        print("Ganadores:", elegir_ganadores(lista))
         print("--------------------------------")
     elif opcion == 9:
         print("--------------------------------")
@@ -220,11 +233,14 @@ while True:
         print("--------------------------------")
     elif opcion == 12:
         print("-------------------------------------")
-        notas = input("Ingrese las notas separadas por comas: ").split(",")
-        notas = [float(nota) for nota in notas]
-        resultado = analizar_notas(notas)
-        for clave, valor in resultado.items():
-            print(f"{clave}: {valor}")
+        try:
+            notas = input("Ingrese las notas separadas por comas: ").split(",")
+            notas = [float(nota) for nota in notas]
+            resultado = analizar_notas(notas)
+            for clave, valor in resultado.items():
+                print(f"{clave}: {valor}")
+        except ValueError:
+            print("Error: Por favor, ingrese las notas separadas por comas.")
         print("-------------------------------------")
     elif opcion == 13:
         print("-------------------------------------")
