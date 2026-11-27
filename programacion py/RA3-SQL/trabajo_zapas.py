@@ -35,6 +35,12 @@ conexion.close()
 
 #Menu
 
+#Ver modelos de zapatillas
+def ver_modelos():
+    print("Modelos:")
+    for modelo in modelos:
+        print(modelo[3])
+
 #Ver marcas de zapatillas
 def ver_marcas():
     print("Marcas:")
@@ -45,7 +51,9 @@ def ver_marcas():
 #Ver modelos de una marca
 def ver_modelos_marca():
     ver_marcas()
+    print("---------------")
     nombre = input("Escribe una marca: ").strip().lower()
+    print("---------------")
     encontrada = False
 
     for marca in marcas:
@@ -84,7 +92,10 @@ def buscar_por_precio():
 
 #Ver tallas y colores de un modelo
 def ver_tallas_colores():
+    ver_modelos()
+    print("---------------")
     nombre = input("Introduce el nombre del modelo: ").strip().lower()
+    print("---------------")
     modelo_encontrado = None
     for modelo in modelos:
         if modelo[3].lower() == nombre:
@@ -111,6 +122,8 @@ def ver_tallas_colores():
 
 
 def consultar_precio_stock():
+    ver_modelos()
+    print("---------------")
     nombre = input("Introduce el nombre del modelo: ").strip().lower()
     modelo_encontrado = None
     for modelo in modelos:
@@ -120,7 +133,7 @@ def consultar_precio_stock():
     if modelo_encontrado is None:
         print("Ese modelo no existe.")
         return
-
+    total = 0
     for variante in variantes:
         if variante[1] == modelo_encontrado[0]:
             for producto in inventario:
